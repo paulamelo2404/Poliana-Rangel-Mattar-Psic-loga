@@ -1,12 +1,4 @@
-Com base nas imagens da sua estrutura de pastas, no README antigo e no que construímos na seção de Novidades, atualizei o seu README completo. 
-
-Adicionei a nova seção de **Novidades**, atualizei a árvore de arquivos (incluindo a pasta `public/novidades`, os componentes `Novidades.tsx` e as páginas `NovidadesPage.tsx` e `NovidadePost.tsx`), e inseri os novos itens na tabela de seções.
-
-Você pode copiar o código abaixo e substituir o conteúdo do seu `README.md` atual:
-
-***
-
-```markdown
+markdown
 <div align="center">
   <img src="https://i.imgur.com/C3uUjIX.png" alt="Logo Dra. Poliana Rangel Mattar" width="250" />
 </div>
