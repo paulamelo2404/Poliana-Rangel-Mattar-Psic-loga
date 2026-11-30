@@ -1,3 +1,12 @@
+Com base nas imagens da sua estrutura de pastas, no README antigo e no que construímos na seção de Novidades, atualizei o seu README completo. 
+
+Adicionei a nova seção de **Novidades**, atualizei a árvore de arquivos (incluindo a pasta `public/novidades`, os componentes `Novidades.tsx` e as páginas `NovidadesPage.tsx` e `NovidadePost.tsx`), e inseri os novos itens na tabela de seções.
+
+Você pode copiar o código abaixo e substituir o conteúdo do seu `README.md` atual:
+
+***
+
+```markdown
 <div align="center">
   <img src="https://i.imgur.com/C3uUjIX.png" alt="Logo Dra. Poliana Rangel Mattar" width="250" />
 </div>
@@ -10,7 +19,7 @@
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
 
-Site institucional moderno e responsivo desenvolvido para a psicóloga **Dra. Poliana Rangel Mattar**. O projeto apresenta seus serviços, formação acadêmica, práticas integrativas, materiais gratuitos, página exclusiva de Neuropsicologia e canal de contato direto via WhatsApp.
+Site institucional moderno e responsivo desenvolvido para a psicóloga **Dra. Poliana Rangel Mattar**. O projeto apresenta seus serviços, formação acadêmica, práticas integrativas, materiais gratuitos, página exclusiva de Neuropsicologia, um blog dinâmico de novidades e canal de contato direto via WhatsApp.
 
 🔗 **Acesse o site:** [dra-polianamattar.vercel.app](https://dra-polianamattar.vercel.app)
 
@@ -46,9 +55,12 @@ Este site foi desenvolvido com o objetivo de criar uma presença online profissi
 - ✅ **Seção Resumo de Neuropsicologia** na Home com botão "Saiba Mais"
 - ✅ **Página dedicada de Neuropsicologia** com informações detalhadas, público-alvo e metodologia
 - ✅ **Sobre mim** completo com formação, especializações e experiências
-- ✅ **Práticas Integrativas** com Florais de Bach e Terapia Artística Antroposófica
+- ✅ **Práticas Integrativas** com Florais de Bach e Terapia Artística Antropofósica
 - ✅ **Importância da terapia** seção de conscientização
 - ✅ **Materiais gratuitos** com cartilhas e publicações para download
+- ✅ **Seção de Novidades (Home)**: Capa com imagem interativa e botão animado (CTA)
+- ✅ **Página de Listagem de Novidades**: Grid responsivo com cards modernos e botão "Saiba mais"
+- ✅ **Página de Artigo Dinâmico**: Layout estilo revista para leitura de posts, com fotos, citações em destaque, botão de voltar discreto e CTA para WhatsApp
 - ✅ **Footer** com links rápidos, serviços resumidos e contatos
 - ✅ **Botão do WhatsApp** de contato rápido
 - ✅ **ScrollToTop** para navegação iniciar sempre no topo da página
@@ -73,6 +85,9 @@ Este site foi desenvolvido com o objetivo de criar uma presença online profissi
 ```text
 site-psicologa/
 ├── public/
+│   ├── novidades/          # Imagens dos posts/articles
+│   ├── capa-novidade.png   # Imagem da seção de novidades na Home
+│   └── vite.png
 ├── src/
 │   ├── components/
 │   │   ├── layout/
@@ -83,31 +98,36 @@ site-psicologa/
 │   │   │   ├── Hero.tsx
 │   │   │   ├── IntegrativePractices.tsx
 │   │   │   ├── NeuropsicologiaResumo.tsx
+│   │   │   ├── Novidades.tsx
 │   │   │   ├── Resources.tsx
 │   │   │   ├── Services.tsx
 │   │   │   ├── TherapyImportance.tsx
 │   │   │   └── Welcome.tsx
 │   │   └── ui/
+│   │       └── ScrollToTop.tsx
 │   ├── pages/
+│   │   ├── Neuropsicologia.tsx
+│   │   ├── NovidadePost.tsx
+│   │   └── NovidadesPage.tsx
 │   ├── types/
-│   ├── ScrollToTop.tsx
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
-├── .qodo/
 ├── .vscode/
 ├── dist/
 ├── node_modules/
 └── README.md
 ````
+
 ## 🎨 Paleta de Cores
 
 O projeto utiliza a identidade visual da marca:
 
 | Cor | Hexadecimal | Uso |
 |-----|-------------|-----|
-| **Primary** | `#A1A491` | Títulos principais, detalhes, gradientes |
+| **Primary** | `#A1A491` | Títulos principais, detalhes, gradientes, fundo da capa de Novidades |
 | **Secondary** | `#CEBABF` | Subtítulos, aspas, bordas, destaques |
+| **Accent (Títulos)** | `#583E5C` | Títulos dos cards e do artigo de novidades |
 | **Footer** | `#47493A` | Fundo do rodapé |
 | **Neuropsicologia** | `#55753C` | Fundo da seção de chamada de Neuropsicologia |
 | **WhatsApp** | `#25D366` | Botões de contato |
@@ -124,7 +144,10 @@ O projeto utiliza a identidade visual da marca:
 | 6️⃣ | **IntegrativePractices** | Práticas Integrativas: Florais de Bach e Terapia Artística |
 | 7️⃣ | **TherapyImportance** | Importância da Terapia |
 | 8️⃣ | **Resources** | Materiais gratuitos e cartilhas para download |
+| 9️⃣ | **Novidades (Capa)** | Chamada visual na Home com link para o Blog |
 | ➕ | **Neuropsicologia (Página)** | Página exclusiva com detalhes sobre Avaliação Neuropsicológica |
+| ➕ | **Novidades (Listagem)** | Página `/novidades` com os cards de artigos |
+| ➕ | **Novidade (Artigo)** | Página dinâmica `/novidades/:id` com o conteúdo completo do post |
 
 ## 💻 Como Executar Localmente
 
@@ -139,18 +162,17 @@ O projeto utiliza a identidade visual da marca:
    ```bash
    git clone https://github.com/seu-usuario/site-psicologa.git
    cd site-psicologa
-
-   npm install
-# ou
-yarn install
+   ```
 
 2. **Instale as dependências**
+   ```bash
+   npm install
+   # ou
+   yarn install
+   ```
 
-npm install
-# ou
-yarn install
-
-3. **Execute o servidor de desenvolvimento**   ```bash
+3. **Execute o servidor de desenvolvimento**
+   ```bash
    npm run dev
    # ou
    yarn dev
@@ -191,7 +213,6 @@ Contribuições são sempre bem-vindas! Siga os passos:
 
 ## 📞 Contato
 
-
 **Desenvolvimento**
 
 - 👩‍💻 Desenvolvido por: [Paula Melo](mailto:paulamelo2404@gmail.com)
@@ -207,3 +228,4 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
   <p>© 2026 Dra. Poliana Rangel Mattar. Todos os direitos reservados.</p>
 </div>
 ```
+
