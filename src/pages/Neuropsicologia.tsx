@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CheckCircle } from 'lucide-react';
 
 interface NeuropsicologiaProps {
   colors: {
@@ -11,6 +11,7 @@ interface NeuropsicologiaProps {
 }
 
 const Neuropsicologia = ({ colors }: NeuropsicologiaProps) => {
+  const navigate = useNavigate();
   const phoneNumber = "5527995797867";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=Olá! Gostaria de agendar uma Avaliação Neuropsicológica.`;
 
@@ -19,17 +20,25 @@ const Neuropsicologia = ({ colors }: NeuropsicologiaProps) => {
       
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden">
-        <div className="container px-4 mx-auto max-w-7xl py-6 md:py-12">
+        <div className="container px-4 mx-auto max-w-7xl pt-28 pb-6 md:pt-32 md:pb-12">
           
-          {/* Botão Voltar */}
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium mb-4 md:mb-6 hover:opacity-70 transition-opacity"
-            style={{ color: colors.primary }}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Voltar
-          </Link>
+          {/* Botão Voltar - Mesmo estilo da página de Novidades */}
+          <div className="mb-8 md:mb-12">
+            <button 
+              onClick={() => navigate(-1)}
+              className="inline-flex items-center text-xs font-medium tracking-wider text-gray-400 hover:text-gray-600 transition-colors group"
+            >
+              <svg 
+                className="w-3 h-3 mr-1.5 group-hover:-translate-x-1 transition-transform duration-300" 
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Voltar
+            </button>
+          </div>
 
           <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
             
