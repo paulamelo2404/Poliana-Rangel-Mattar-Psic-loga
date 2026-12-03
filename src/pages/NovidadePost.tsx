@@ -15,7 +15,8 @@ const mockPosts = [
     id: "1",
     titulo: "Um marco na minha trajetória: Coautoria no livro 'TDAH na Escola'",
     data: "20 de Outubro, 2026",
-    imagem: "/novidades/capa-livro.jpeg",
+    imagem: "/novidades/capa-livro.jpeg", // Usada no Card da página de novidades
+    imagemArtigo: "/novidades/capa-artigo.jpeg", // NOVA: Usada no topo do artigo
     conteudo: `
       <p class="mb-6 text-lg text-gray-700 leading-relaxed font-medium">
         Há momentos na nossa trajetória profissional que nos enchem de orgulho e nos lembram do porquê escolhemos essa caminhada. Recentemente, vivi um desses momentos: participei do <strong>Congresso Espectro 2026</strong>, em Foz do Iguaçu (PR), e tive a honra de lançar o livro <strong>"TDAH na Escola"</strong>, do qual sou coautora.
@@ -56,11 +57,11 @@ const mockPosts = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
         <div class="flex flex-col">
-          <img src="/novidades/dra-jessica.jpeg" alt="Com a Dra. Jéssica Torres" class="w-full rounded-2xl shadow-lg aspect-4/5 object-cover" />
+          <img src="/novidades/dra-jessica.jpeg" alt="Com a Dra. Jéssica Torres" class="w-full rounded-2xl shadow-lg aspect-[4/5] object-cover" />
           <span class="text-xs text-center text-gray-400 mt-2 uppercase tracking-wider">Com a Dra. Jéssica Torres</span>
         </div>
         <div class="flex flex-col">
-          <img src="/novidades/hosana.jpeg" alt="Com Hosana Gonçalves" class="w-full rounded-2xl shadow-lg aspect-4/5 object-cover" />
+          <img src="/novidades/hosana.jpeg" alt="Com Hosana Gonçalves" class="w-full rounded-2xl shadow-lg aspect-[4/5] object-cover" />
           <span class="text-xs text-center text-gray-400 mt-2 uppercase tracking-wider">Com Hosana Gonçalves</span>
         </div>
       </div>
@@ -155,9 +156,9 @@ const NovidadePost = ({ colors }: NovidadePostProps) => {
         className="px-5 mb-12"
       >
         <div className="container mx-auto max-w-5xl">
-          <div className="rounded-2xl overflow-hidden aspect-video md:aspect-21/9">
+          <div className="rounded-2xl overflow-hidden aspect-video md:aspect-[21/9]">
             <img 
-              src={post.imagem} 
+              src={post.imagemArtigo} // <-- MUDANÇA AQUI (agora usa a imagemArtigo)
               alt={post.titulo} 
               className="w-full h-full object-cover object-top"
             />
@@ -175,7 +176,6 @@ const NovidadePost = ({ colors }: NovidadePostProps) => {
             dangerouslySetInnerHTML={{ __html: post.conteudo }}
           />
 
-          {/* CTA de Agendamento (WhatsApp) */}
           <div className="mt-16 bg-[#F8F7F5] rounded-3xl p-8 md:p-12 text-center border border-gray-100 shadow-sm">
             <h3 className="text-2xl font-bold mb-4" style={{ color: '#583E5C' }}>
               Precisa de ajuda com TDAH ou avaliação neuropsicológica?
@@ -188,7 +188,7 @@ const NovidadePost = ({ colors }: NovidadePostProps) => {
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-lg text-white transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
-              style={{ backgroundColor: '#25D366' }} // Cor oficial do WhatsApp
+              style={{ backgroundColor: '#25D366' }}
             >
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.177.181-.076.355.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
@@ -197,7 +197,6 @@ const NovidadePost = ({ colors }: NovidadePostProps) => {
             </a>
           </div>
 
-          {/* Botões de Navegação no Final */}
           <div className="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link 
               to="/novidades"
