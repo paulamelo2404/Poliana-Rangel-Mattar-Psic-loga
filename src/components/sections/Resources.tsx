@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FileText, BookOpen, Download, ArrowRight, Sparkles } from 'lucide-react';
+import { FileText, BookOpen, Download, Sparkles, Eye, ShoppingCart } from 'lucide-react';
 
 interface ResourcesProps {
   colors: {
@@ -60,7 +60,7 @@ const Resources = ({ colors }: ResourcesProps) => {
               className="text-sm font-medium tracking-wider uppercase"
               style={{ color: colors.secondary }}
             >
-              Downloads Gratuitos
+              Downloads Gratuitos & Publicações
             </span>
             <Sparkles className="w-5 h-5" style={{ color: colors.secondary }} />
           </div>
@@ -132,64 +132,134 @@ const Resources = ({ colors }: ResourcesProps) => {
           ))}
         </div>
 
-        {/* Livro - Card em destaque horizontal */}
-        <motion.a
-          href="https://i.imgur.com/etF32hd.jpeg"
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          whileHover={{ y: -4 }}
-          className="group block max-w-5xl mx-auto mt-8"
-        >
-          <div 
-            className="relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:shadow-xl"
-            style={{ 
-              background: `linear-gradient(135deg, ${colors.primary}08 0%, ${colors.secondary}08 100%)`,
-              border: `1px solid ${colors.secondary}30`
-            }}
+        {/* DIVISOR DE PUBLICAÇÕES - ESTILO ATUALIZADO */}
+        <div className="max-w-5xl mx-auto mt-20 mb-10 text-center">
+            <h2 
+              className="text-3xl sm:text-4xl font-bold mb-4"
+              style={{ color: colors.primary }}
+            >
+              Meus Livros
+            </h2>
+            <p className="text-gray-600">
+              Obras publicadas e coautorias
+            </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          
+          {/* Livro 1 - Estudos Atuais */}
+          <motion.a
+            href="https://i.imgur.com/etF32hd.jpeg"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            whileHover={{ y: -4 }}
+            className="group block h-full"
           >
-            {/* Elemento decorativo */}
             <div 
-              className="absolute -bottom-8 -right-8 w-40 h-40 rounded-full opacity-10 group-hover:opacity-20 transition-opacity"
-              style={{ background: colors.secondary }}
-            />
-            
-            <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6">
-              {/* Ícone do livro destacado */}
+              className="relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:shadow-xl h-full flex flex-col justify-between"
+              style={{ 
+                background: `linear-gradient(135deg, ${colors.primary}08 0%, ${colors.secondary}08 100%)`,
+                border: `1px solid ${colors.secondary}30`
+              }}
+            >
               <div 
-                className="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg"
-                style={{ 
-                  background: `linear-gradient(135deg, ${colors.secondary} 0%, ${colors.primary} 100%)`,
-                  boxShadow: `0 8px 20px ${colors.secondary}40`
-                }}
-              >
-                <BookOpen className="w-7 h-7 text-white" />
+                className="absolute -bottom-8 -right-8 w-40 h-40 rounded-full opacity-10 group-hover:opacity-20 transition-opacity"
+                style={{ background: colors.secondary }}
+              />
+              
+              <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6">
+                <div 
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg"
+                  style={{ 
+                    background: `linear-gradient(135deg, ${colors.secondary} 0%, ${colors.primary} 100%)`,
+                    boxShadow: `0 8px 20px ${colors.secondary}40`
+                  }}
+                >
+                  <BookOpen className="w-7 h-7 text-white" />
+                </div>
+                
+                <div className="flex-1 text-center sm:text-left">
+                  <h3 className="text-lg font-bold mb-1" style={{ color: colors.primary }}>
+                    Estudos Atuais em Psicologia e Sociedade - Vol. 2
+                  </h3>
+                  <p className="text-gray-600 text-sm">
+                    Poliana Rangel Mattar escreveu um dos capítulos desta obra.
+                  </p>
+                </div>
               </div>
               
-              <div className="flex-1 text-center sm:text-left">
-                <h3 className="text-lg font-bold mb-1" style={{ color: colors.primary }}>
-                  Estudos Atuais em Psicologia e Sociedade - Volume 2
-                </h3>
-                <p className="text-gray-600 text-sm">
-                  Poliana Rangel Mattar escreveu um dos capítulos desta obra
-                </p>
-              </div>
-              
-              <div className="flex items-center gap-2 text-sm font-medium px-5 py-2 rounded-full transition-all duration-300 group-hover:gap-3" style={{ background: `${colors.primary}15`, color: colors.primary }}>
-                <span>Visualizar capa</span>
-                <ArrowRight className="w-4 h-4" />
+              <div className="relative z-10 mt-6 flex justify-center sm:justify-end">
+                <div className="flex items-center gap-2 text-sm font-medium px-5 py-2 rounded-full transition-all duration-300 group-hover:gap-3" style={{ background: `${colors.primary}15`, color: colors.primary }}>
+                  <Eye className="w-4 h-4" />
+                  <span>Visualizar capa</span>
+                </div>
               </div>
             </div>
-          </div>
-        </motion.a>
+          </motion.a>
+
+          {/* Livro 2 - TDAH na Escola */}
+          <motion.a
+            href="https://loja.literarebooks.com.br/nao-ficcao/tdah-na-escola?parceiro=14846"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            whileHover={{ y: -4 }}
+            className="group block h-full"
+          >
+            <div 
+              className="relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:shadow-xl h-full flex flex-col justify-between"
+              style={{ 
+                background: `linear-gradient(135deg, ${colors.primary}08 0%, ${colors.secondary}08 100%)`,
+                border: `1px solid ${colors.secondary}30`
+              }}
+            >
+              <div 
+                className="absolute -bottom-8 -right-8 w-40 h-40 rounded-full opacity-10 group-hover:opacity-20 transition-opacity"
+                style={{ background: colors.secondary }}
+              />
+              
+              <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6">
+                <div 
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg"
+                  style={{ 
+                    background: `linear-gradient(135deg, ${colors.secondary} 0%, ${colors.primary} 100%)`,
+                    boxShadow: `0 8px 20px ${colors.secondary}40`
+                  }}
+                >
+                  <BookOpen className="w-7 h-7 text-white" />
+                </div>
+                
+                <div className="flex-1 text-center sm:text-left">
+                  <h3 className="text-lg font-bold mb-1" style={{ color: colors.primary }}>
+                    TDAH na Escola
+                  </h3>
+                  <p className="text-gray-600 text-sm">
+                    Poliana Rangel Mattar é coautora desta obra.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="relative z-10 mt-6 flex justify-center sm:justify-end">
+                <div className="flex items-center gap-2 text-sm font-medium px-5 py-2 rounded-full transition-all duration-300 group-hover:gap-3" style={{ background: `${colors.primary}15`, color: colors.primary }}>
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>Comprar livro</span>
+                </div>
+              </div>
+            </div>
+          </motion.a>
+
+        </div>
 
         {/* Frase final com destaque */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
           className="text-center mt-16"
         >
           <div className="inline-block relative">
