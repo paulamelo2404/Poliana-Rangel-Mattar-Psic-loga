@@ -15,8 +15,8 @@ const mockPosts = [
     id: "1",
     titulo: "Um marco na minha trajetória: Coautoria no livro 'TDAH na Escola'",
     data: "20 de Outubro, 2026",
-    imagem: "/novidades/capa-livro.jpeg", // Usada no Card da página de novidades
-    imagemArtigo: "/novidades/capa-artigo.jpeg", // NOVA: Usada no topo do artigo
+    imagem: "/novidades/capa-livro.jpeg",
+    imagemArtigo: "/novidades/capa-artigo.jpeg",
     conteudo: `
       <p class="mb-6 text-lg text-gray-700 leading-relaxed font-medium">
         Há momentos na nossa trajetória profissional que nos enchem de orgulho e nos lembram do porquê escolhemos essa caminhada. Recentemente, vivi um desses momentos: participei do <strong>Congresso Espectro 2026</strong>, em Foz do Iguaçu (PR), e tive a honra de lançar o livro <strong>"TDAH na Escola"</strong>, do qual sou coautora.
@@ -29,6 +29,26 @@ const mockPosts = [
       <div class="my-12 flex flex-col items-center">
         <img src="/novidades/arte-oficial.jpeg" alt="Arte oficial do livro TDAH na Escola" class="w-full max-w-md rounded-2xl shadow-xl border border-gray-100" />
         <span class="text-xs text-gray-400 mt-3 uppercase tracking-wider">Arte oficial do lançamento</span>
+      </div>
+
+      <!-- BLOCO DE COMPRA DISCRETO -->
+      <div class="my-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-l-4 rounded-r-xl bg-[#F8F7F5] shadow-sm" style="border-color: #55753C;">
+        <div class="text-center sm:text-left">
+          <h3 class="text-base font-bold text-gray-800">Adquira o livro "TDAH na Escola"</h3>
+          <p class="text-xs text-gray-500">À venda na Loja Oficial da Literare Books.</p>
+        </div>
+        <a 
+          href="https://loja.literarebooks.com.br/nao-ficcao/tdah-na-escola?parceiro=14846" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm text-white transition-all duration-300 hover:bg-[#3e572c] whitespace-nowrap"
+          style="background-color: #55753C;"
+        >
+          Comprar
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
       </div>
 
       <h2 class="text-2xl font-bold mt-12 mb-6" style="color: #583E5C;">A importância de falar sobre TDAH nas escolas</h2>
@@ -158,7 +178,7 @@ const NovidadePost = ({ colors }: NovidadePostProps) => {
         <div className="container mx-auto max-w-5xl">
           <div className="rounded-2xl overflow-hidden aspect-video md:aspect-[21/9]">
             <img 
-              src={post.imagemArtigo} // <-- MUDANÇA AQUI (agora usa a imagemArtigo)
+              src={post.imagemArtigo} 
               alt={post.titulo} 
               className="w-full h-full object-cover object-top"
             />
